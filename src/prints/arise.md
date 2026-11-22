@@ -6,7 +6,7 @@ image: /assets/images/Arise_Photo_by_Martin_Splitt.jpeg
 date: 2026-11-23
 number: 1
 location: Zurich
-camera: Sony Alpha 6600, Zeiss 24-70mm f/4
+camera: Sony alpha 6600
 image_description: Sun shining through the leaves of a beautiful forest.
 ---
 
