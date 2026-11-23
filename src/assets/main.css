@@ -181,7 +181,8 @@ img {
     0 6px 18px rgba(42, 37, 34, 0.10);
   transition: transform var(--turn) var(--ease), box-shadow var(--turn) var(--ease);
 }
-.thumb-paper img {
+.thumb-paper img,
+.print-front img {
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
