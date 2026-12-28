@@ -22,7 +22,7 @@ layout: default
 <li>Tell us who it is for and what it should feel like.</li>
 <li>Martin sends a few photographs. You choose one.</li>
 <li>You tell Eva what the back should carry: a moment, a person, a sentence you want kept.</li>
-<li>She writes it for that picture and nothing else. The postcard comes by post.</li>
+<li>She writes it for that picture and nothing else. The postcard comes by email, ready to print.</li>
 </ol>
 </div>
 <p class="pc-foot">A postcard, A5, 148 × 210 mm. Photograph on the front, words on the back. One size, one price.</p>
