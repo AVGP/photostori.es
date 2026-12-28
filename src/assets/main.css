@@ -590,3 +590,57 @@ img {
 @media print { .back-paper { display: none !important; } }
 /* Footer: the two names are links, so they look like links. */
 .site-footer a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.18em; }
+
+/* "A print of your own": the two ways in, and how to ask, as postcard backs. */
+.postcards { max-width: 860px; margin: 2.5rem auto 0; display: grid; gap: 2.75rem; }
+.pc {
+  position: relative;
+  padding: 1.4rem 1.25rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 1px rgba(42,37,34,0.06), 0 10px 30px rgba(42,37,34,0.12);
+}
+.pc:nth-child(odd)  { transform: rotate(-0.35deg); }
+.pc:nth-child(even) { transform: rotate(0.3deg); }
+.pc-label { margin: 0 0 0.9rem; padding-right: 5.5rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.pc-title { margin: 0 0 0.9rem; padding-right: 5.5rem; font-size: 1.5rem; font-weight: 400; line-height: 1.25; }
+.pc-p { margin: 0 0 0.9em; font-size: 1.0625rem; line-height: 1.6; }
+.pc-lead { font-style: italic; }
+.pc-stamp {
+  position: absolute; top: 1.1rem; right: 1.1rem;
+  width: 4.1rem; height: 5rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem;
+  border: 2px dotted var(--stamp); outline: 1px solid var(--stamp); outline-offset: -6px;
+  color: var(--stamp); font-family: var(--mono);
+  background: var(--paper); transform: rotate(3deg);
+}
+.pc-stamp b { font-size: 0.9rem; font-weight: 400; }
+.pc-stamp span { font-size: 0.5rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.pc-mark { position: absolute; top: 2.2rem; right: 4.6rem; width: 4.6rem; height: auto; color: var(--stamp); opacity: 0.5; transform: rotate(-8deg); pointer-events: none; }
+.pc-lines { list-style: none; margin: 0.4rem 0 0; padding: 0; counter-reset: step; border-top: 1px solid var(--line); }
+.pc-lines li {
+  counter-increment: step; position: relative;
+  padding: 0.55rem 0 0.55rem 1.9rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem; line-height: 1.45;
+}
+.pc-lines li::before { content: counter(step); position: absolute; left: 0.1rem; top: 0.72rem; font-family: var(--mono); font-size: 0.72rem; color: var(--stamp); }
+.pc-to { margin: 0.4rem 0 0; }
+.pc-to p { margin: 0; padding: 0.5rem 0; border-bottom: 1px solid var(--line); font-size: 1.0625rem; }
+.pc-to p.pc-to-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-bottom: 0.3rem; }
+.pc-foot { margin: 1rem 0 0; font-family: var(--mono); font-size: 0.72rem; line-height: 1.5; letter-spacing: 0.04em; color: var(--muted); }
+
+/* from 700px the card has the proportions of the real postcard (A5, 210 x 148), message left, lines right */
+@media (min-width: 700px) {
+  .pc { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; aspect-ratio: 210 / 148; padding: 2rem 2.25rem 1.3rem; }
+  .pc-msg  { padding-right: 2rem; border-right: 1px solid var(--line); }
+  .pc-side { padding-left: 2rem; padding-top: 6.6rem; }
+  .pc-foot { grid-column: 1 / -1; margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+  .pc-title { font-size: 1.75rem; padding-right: 0; }
+  .pc-label { padding-right: 0; }
+  .pc-stamp { top: 1.6rem; right: 1.8rem; }
+  .pc-mark { top: 2.9rem; right: 5.6rem; width: 5.2rem; }
+  .pc-lines, .pc-to { margin-top: 0; }
+}
+.pc-after { max-width: var(--measure); margin: 2.5rem auto 0; }
+.pc-after p { margin: 0 0 1.2em; font-size: 1.0625rem; }
