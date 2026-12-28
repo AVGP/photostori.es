@@ -3,20 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>{{ page.title }}</title>
+  {%- set path = page.url -%}
+  {%- if path != "/" and path.endsWith("/") %}{% set path = path.slice(0, -1) %}{% endif -%}
+  {%- if page.url == "/" %}{% set fullTitle = "photostori.es · Every photograph has a back" %}
+  {%- elif title %}{% set fullTitle = title + " · photostori.es" %}
+  {%- else %}{% set fullTitle = "photostori.es" %}{% endif %}
+  {%- set fullDescription = description or "Photographs by Martin Splitt. The back written by Eva Mermingi. Every photograph has a back. Turn it over." %}
+  <title>{{ fullTitle }}</title>
+  <meta name="description" content="{{ fullDescription }}" />
+  <link rel="canonical" href="https://photostori.es{{ path }}" />
+  <meta property="og:site_name" content="photostori.es" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{ fullTitle }}" />
+  <meta property="og:description" content="{{ fullDescription }}" />
+  <meta property="og:url" content="https://photostori.es{{ path }}" />
+  <link rel="alternate" type="application/atom+xml" title="photostori.es" href="/feed.xml" />
   <link rel="stylesheet" href="/assets/main.css" />
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <h1>Photographs by Martin Splitt. The back written by Eva Mermingi.</h1>
-      <nav class="site-nav">
-        <a href="/">Prints</a>
-        <a href="/about">About</a>
-        <a href="/your-own-print">A print of your own</a>
-        <a href="/feed.xml">Feed</a>
-      </nav>
-    </div>
+    <p class="site-name"><a href="/">photostori.es</a></p>
+    <p class="site-sub">Photographs by Martin Splitt. The back written by Eva Mermingi.</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Prints</a>
+      <a href="/about"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+      <a href="/your-own-print"{% if page.url == "/your-own-print/" %} aria-current="page"{% endif %}>A print of your own</a>
+      <a href="/feed.xml">Feed</a>
+    </nav>
   </header>
 
   <main class="container">
@@ -24,9 +37,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Photographs, Martin Splitt. The back, Eva Mermingi.</p>
+    <p>Photographs, <a href="https://bsky.app/profile/splitti.online" rel="me">Martin Splitt</a>. The back, <a href="https://bsky.app/profile/evamermingi.com" rel="me">Eva Mermingi</a>.</p>
   </footer>
-
-  <script src="/js/main.js"></script>
 </body>
 </html>
