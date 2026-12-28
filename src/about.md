@@ -15,6 +15,6 @@ This is for people who read slowly and look twice.
 
 One day the prints will exist on paper, front and back, in a box you can hold. Until then they live here. Turn them over.
 
-If you would like a print of your own, with your story on the back, see [a print of your own].
+If you would like a print of your own, with your story on the back, see [a print of your own](/your-own-print)
 
 Photographs, Martin Splitt. The back, Eva Mermingi.
