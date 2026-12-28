@@ -25,7 +25,7 @@ layout: default
 <li>She writes it for that picture and nothing else. The postcard comes by email, ready to print.</li>
 </ol>
 </div>
-<p class="pc-foot">A postcard, A5, 148 × 210 mm. Photograph on the front, words on the back. One size, one price.</p>
+<p class="pc-foot">A postcard to print yourself, A5, 148 × 210 mm. Photograph on the front, words on the back. One size, one price.</p>
 </section>
 <section class="pc" aria-labelledby="pc2">
 <div class="pc-stamp" aria-hidden="true"><b>No. 2</b><span>session</span></div>
