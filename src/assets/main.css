@@ -577,3 +577,16 @@ img {
 @media (prefers-reduced-motion: no-preference) {
   .print-front { display: flex; flex-direction: column; justify-content: center; }
 }
+
+/* Phones: each side of the print takes its own height. The photograph is a small print, the back grows for the words. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 699px) {
+  .print-face { align-self: start; max-height: var(--face-h, none); }
+}
+/* The line about paper size shows on phones only. */
+.back-paper { display: none; }
+@media (max-width: 699px) {
+  .back-foot p.back-paper { display: block; margin: 0.7rem 0 0; }
+}
+@media print { .back-paper { display: none !important; } }
+/* Footer: the two names are links, so they look like links. */
+.site-footer a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.18em; }
