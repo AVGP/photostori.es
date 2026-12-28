@@ -29,7 +29,7 @@ layout: default
 </div>
 </section>
 <section class="pc" aria-labelledby="who2">
-<div class="pc-stamp pc-face" aria-hidden="true"><img src="/assets/images/eva.jpg" alt="" width="400" height="500" eleventy:ignore></div>
+<div class="pc-stamp pc-face" aria-hidden="true"><img src="https://github.com/AVGP/photostori.es/blob/main/src/assets/images/eva.jpg" alt="" width="400" height="500" eleventy:ignore></div>
 <svg class="pc-mark" viewBox="0 0 120 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12c10-8 20 8 30 0s20 8 30 0 20 8 30 0 20 8 26 2M2 26c10-8 20 8 30 0s20 8 30 0 20 8 30 0 20 8 26 2M2 40c10-8 20 8 30 0s20 8 30 0 20 8 30 0 20 8 26 2"/></svg>
 <div class="pc-msg">
 <p class="pc-label">photostori.es · the back</p>
