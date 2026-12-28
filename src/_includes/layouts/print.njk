@@ -1,6 +1,8 @@
 ---
 layout: default.njk
 ---
+{%- set printPath = page.url -%}
+{%- if printPath != "/" and printPath.endsWith("/") %}{% set printPath = printPath.slice(0, -1) %}{% endif %}
 
 <article class="print" id="print">
   <div class="print-stage">
@@ -10,7 +12,7 @@ layout: default.njk
       <section class="print-face print-front grain" id="front" aria-label="Front of the print" style="">
         <figure>
           <img src="{{ image }}" alt="{{ image_description }}" width="1200" height="800">
-          <figcaption class="front-number">No. {{ number }}</figcaption>
+          <figcaption class="front-number">No. {{ number }}</figcaption>
         </figure>
       </section>
 
@@ -18,8 +20,8 @@ layout: default.njk
       <section class="print-face print-back grain" id="back" aria-label="Back of the print" inert="" style="">
         <header class="back-head">
           <p class="back-line">
-            <span class="back-no">No. {{ number }}</span><span class="back-place">Sent from {{ location }}</span>
-            <time class="back-date" datetime="{{ date }}">{{ date | prettyDateLong }}</time><span class="draft-label">Draft</span>
+            <span class="back-no">No. {{ number }}</span><span class="back-place">Sent from {{ location }}</span>
+            <time class="back-date" datetime="{{ date }}">{{ date | prettyDateLong }}</time>{% if draft %}<span class="draft-label">Draft</span>{% endif %}
           </p>
           <h1 class="back-title">{{ title }}</h1>
           
@@ -52,10 +54,11 @@ layout: default.njk
         <footer class="back-foot">
           <p class="back-camera"><span class="label">Camera</span> {{ camera }}</p>
           <p class="back-credits">
-            <span class="label">Photograph</span> <a href="https://photostori.es/">Martin Splitt</a>
+            <span class="label">Photograph</span> <a href="/about">Martin Splitt</a>
             &nbsp;&nbsp;
-            <span class="label">Words</span> <a href="https://photostori.es/">Eva Mermingi</a>
+            <span class="label">Words</span> <a href="/about">Eva Mermingi</a>
           </p>
+          <p class="back-paper">On paper, this back is the same size as the photograph.</p>
         </footer>
       </section>
 
@@ -66,7 +69,7 @@ layout: default.njk
     <button type="button" class="turn" id="turn" aria-pressed="false">Turn over</button>
     <p class="share">
       Share
-      <a href="https://photostori.es/stories/seeing-beyond-duty/" data-share="">the front</a><span class="sep" aria-hidden="true">·</span><a href="https://photostori.es/stories/seeing-beyond-duty/#back" data-share="">the back</a>
+      <a href="https://photostori.es{{ printPath }}" data-share="">the front</a><span class="sep" aria-hidden="true">·</span><a href="https://photostori.es{{ printPath }}#back" data-share="">the back</a>
       <span class="share-status" role="status" aria-live="polite"></span>
     </p>
   </div>
