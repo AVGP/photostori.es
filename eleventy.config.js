@@ -1,6 +1,5 @@
 const { feedPlugin } = require("@11ty/eleventy-plugin-rss");
-const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
-
+const { default: Image, eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
 
 module.exports = function(eleventyConfig) {
   // Pass through assets
@@ -8,6 +7,12 @@ module.exports = function(eleventyConfig) {
 
   // make images better
   eleventyConfig.addPlugin(eleventyImageTransformPlugin);
+	
+  // the picture shown when a link is shared (Bluesky, LinkedIn, WhatsApp): a 1200px JPEG of the photograph
+  eleventyConfig.addAsyncFilter("shareImage", async (src) => {
+    const stats = await Image("./src" + src, { widths: [1200], formats: ["jpeg"], outputDir: "./_site/img/", urlPath: "/img/" });
+    return stats.jpeg[0].url;
+  });
   
   // Date formatting filter with short month names
   eleventyConfig.addFilter("prettyDate", (dateObj) => {
