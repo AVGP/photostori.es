@@ -5,8 +5,8 @@ tags: prints
 image: /assets/images/silent-echoes.jpeg
 date: 2026-12-29
 number: 3
-location: Zurich
-camera:
+location: Hamburg
+camera: Sony alpha 6600
 image_description: A small padlock with a heart on it, hanging closed on a steel cable, in black and white.
 ---
 
